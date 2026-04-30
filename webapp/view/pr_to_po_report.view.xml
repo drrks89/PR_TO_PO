@@ -1,0 +1,47 @@
+<mvc:View
+    controllerName="com.prtopo.prtopo.controller.pr_to_po_report"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar">
+
+    <Page id="page">
+        <content>
+            <smartFilterBar:SmartFilterBar
+                id="smartFilterBar"
+                entitySet="PRToPOSet"
+                useDateRangeType="true"
+                showClearOnFB="true"
+                showFilterConfiguration="true">
+
+                <smartFilterBar:controlConfiguration>
+                    
+                    <!-- Plant Mandatory -->
+                    <smartFilterBar:ControlConfiguration
+                        key="WERKS"
+                        mandatory="mandatory"
+                        visibleInAdvancedArea="true" />
+
+                </smartFilterBar:controlConfiguration>
+
+            </smartFilterBar:SmartFilterBar>
+
+            <smartTable:SmartTable
+            id="smartTable"
+            entitySet="PRToPOSet"
+            smartFilterId="smartFilterBar"
+            tableType="ResponsiveTable"
+            useVariantManagement="true"
+            useTablePersonalisation="true"
+            useExportToExcel="false"
+            enableExport="true"
+            header="PR to PO Data"
+            showRowCount="true"
+            initiallyVisibleFields="WERKS,BANFN,BNFPO,BADAT,EBELN,BEDAT"
+            beforeRebindTable="onBeforeRebindTable"> 
+           </smartTable:SmartTable>
+        </content>
+
+    </Page>
+</mvc:View>

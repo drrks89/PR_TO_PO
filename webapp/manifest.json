@@ -1,0 +1,130 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "com.prtopo.prtopo",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.21.0",
+      "toolsId": "07a20ac0-6114-4836-9da3-3bd2dc9f1b12"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZMM_PR_TO_PO_REP_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "zpr_to_po-display": {
+          "semanticObject": "zpr_to_po",
+          "action": "display",
+          "title": "{{zpr_to_po-display.flpTitle}}",
+          "subTitle": "{{zpr_to_po-display.flpSubtitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.39",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.comp": {},
+        "sap.ui.table": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.prtopo.prtopo.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.prtopo.prtopo.view",
+        "async": true,
+        "viewPath": "com.prtopo.prtopo.view"
+      },
+      "routes": [
+        {
+          "name": "Routeprtopo",
+          "pattern": ":?query:",
+          "target": [
+            "Targetprtopo"
+          ]
+        }
+      ],
+      "targets": {
+        "Targetprtopo": {
+          "id": "pr_to_po_report",
+          "name": "pr_to_po_report"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.prtopo.prtopo.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
